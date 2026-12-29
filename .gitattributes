@@ -1,0 +1,6 @@
+# Count application logic in GitHub language statistics.
+*.js linguist-detectable=true
+# GitHub Pages serves the maintained application source from docs/.
+docs/app.js linguist-language=JavaScript linguist-documentation=false linguist-generated=false linguist-vendored=false
+*.html linguist-detectable=false
+*.css linguist-detectable=false
