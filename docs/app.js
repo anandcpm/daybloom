@@ -114,6 +114,11 @@ function render() {
     row.innerHTML = '<button class=label>' + badge(h.i) + '<span></span></button>';
     row.firstChild.lastChild.textContent = h.name;
     row.firstChild.onclick = () => edit(h);
+    const heading = document.createElement('div');
+    heading.className = 'habit-heading';
+    heading.append(row.firstChild);
+    row.append(heading);
+    if (data.length > 1) addGrip(row, heading, h);
     days.forEach((d) => {
       let k = key(d),
         cell = document.createElement('div'),
@@ -141,6 +146,93 @@ function render() {
     $('grid').innerHTML =
       '<p style="text-align:center">Add a habit to start tracking.</p>';
 }
+function addGrip(row, heading, habit) {
+  const grip = document.createElement('button');
+  grip.className = 'grip';
+  grip.textContent = '⠿';
+  grip.title = 'Drag or use arrow keys to reorder';
+  grip.setAttribute('aria-label', 'Reorder ' + habit.name);
+  grip.setAttribute('aria-keyshortcuts', 'ArrowUp ArrowDown');
+  heading.prepend(grip);
+
+  const start = data.indexOf(habit);
+  function move(to) {
+    if (to === start || to < 0 || to >= data.length) return;
+    data.splice(start, 1);
+    data.splice(to, 0, habit);
+    save();
+    $('grid').querySelectorAll('.grip')[to].focus();
+    $('announcement').textContent =
+      habit.name + ' moved to position ' + (to + 1) + ' of ' + data.length;
+  }
+
+  grip.onkeydown = (event) => {
+    if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
+    event.preventDefault();
+    move(start + (event.key === 'ArrowUp' ? -1 : 1));
+  };
+
+  grip.onpointerdown = (event) => {
+    if (!event.isPrimary || event.button !== 0 || $('grid').querySelector('.dragging'))
+      return;
+    const rows = Array.from($('grid').children).slice(1);
+    const bounds = rows.map((item) => item.getBoundingClientRect());
+    const origin = event.pageY;
+    let pointerY = event.clientY;
+    let target = start;
+    let frame;
+    grip.setPointerCapture(event.pointerId);
+    row.classList.add('dragging');
+
+    // Measure once so preview translations never affect the drop position.
+    function preview() {
+      const dy = pointerY + window.scrollY - origin;
+      const center = bounds[start].top + bounds[start].height / 2 + dy;
+      target = bounds.filter(
+        (rect, i) =>
+          i !== start && center >= rect.top + rect.height * (i < start ? 0.75 : 0.25),
+      ).length;
+      rows.forEach((item, i) => {
+        let shift = 0;
+        if (i === start) shift = dy;
+        else if (i > start && i <= target) shift = -bounds[start].height;
+        else if (i < start && i >= target) shift = bounds[start].height;
+        item.style.transform = shift ? 'translateY(' + shift + 'px)' : '';
+      });
+    }
+    function scroll() {
+      if (!row.isConnected) return;
+      const speed = pointerY < 48 ? -8 : pointerY > innerHeight - 48 ? 8 : 0;
+      if (speed) {
+        window.scrollBy(0, speed);
+        preview();
+      }
+      frame = requestAnimationFrame(scroll);
+    }
+    grip.onpointermove = (e) => {
+      if (e.pointerId !== event.pointerId) return;
+      pointerY = e.clientY;
+      preview();
+      if (!frame) frame = requestAnimationFrame(scroll);
+    };
+    grip.onpointerup =
+      grip.onlostpointercapture =
+      grip.onpointercancel =
+        (e) => {
+          if (e.pointerId !== event.pointerId) return;
+          cancelAnimationFrame(frame);
+          grip.onpointermove =
+            grip.onpointerup =
+            grip.onlostpointercapture =
+            grip.onpointercancel =
+              null;
+          row.classList.remove('dragging');
+          rows.forEach((item) => (item.style.transform = ''));
+          if (e.type === 'pointerup') move(target);
+        };
+  };
+}
+
 function edit(h) {
   editing = h;
   icon = h?.i ?? 5;

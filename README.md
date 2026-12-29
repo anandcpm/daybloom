@@ -1,6 +1,7 @@
 # Daybloom
 
 Daybloom is a daily habit tracker with a weekly grid and a progress bar for today.
+Drag the handle beside a habit up or down, or focus it and press the up or down arrow key. Your order is saved across weeks and reloads.
 Select a square to toggle a check-in, or select a habit name to edit it.
 Deleting a habit also deletes its check-in history after confirmation.
 

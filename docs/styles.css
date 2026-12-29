@@ -347,3 +347,47 @@ dialog label {
     border-radius: 15px;
   }
 }
+
+.habit-heading {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.grip {
+  flex: 0 0 34px;
+  min-height: 44px;
+  color: #657571;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  font:
+    23px Arial,
+    sans-serif;
+}
+.dragging {
+  position: relative;
+  z-index: 1;
+  background: white;
+  box-shadow: 0 4px 14px #244f4930;
+  user-select: none;
+}
+.dragging .grip {
+  color: #245d51;
+  cursor: grabbing;
+}
+#announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (max-width: 680px) {
+  .habit-heading {
+    grid-column: 1 / -1;
+    padding-top: 6px;
+  }
+  .habit-heading .label {
+    padding-top: 0;
+  }
+}
