@@ -6,7 +6,7 @@ Deleting a habit also deletes its check-in history after confirmation.
 
 ## Run locally
 
-From the repository root, run `python3 -m http.server 8000 --bind 127.0.0.1`
+From the repository root, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs`
 and open [Daybloom](http://127.0.0.1:8000). The app runs without a build step.
 
 Habits and check-ins stay in this browser's local storage under `daybloom`.
@@ -15,9 +15,9 @@ Clearing site data removes that history.
 
 ## Source files
 
-- `index.html` contains the page structure, landscape illustration, and habit dialog.
-- `styles.css` defines the desktop and mobile layouts.
-- `app.js` renders the week, handles edits and check-ins, and saves progress.
+- `docs/index.html` contains the page structure, landscape illustration, and habit dialog.
+- `docs/styles.css` defines the desktop and mobile layouts.
+- `docs/app.js` renders the week, handles edits and check-ins, and saves progress.
 
 ## Formatting
 
@@ -27,3 +27,10 @@ Use `npm run format` to format files and `npm run format:check` to check them.
 In VS Code, open the repository folder and install the recommended
 [Prettier extension](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode).
 Workspace settings enable formatting on save using `.prettierrc`.
+
+## GitHub Pages
+
+GitHub Pages publishes [Daybloom](https://anandcpm.github.io/daybloom/) from
+the `docs/` folder on `main`. The empty `docs/.nojekyll` file tells Pages to
+serve the static files directly. Put new site assets in `docs/` and use
+relative paths so they load under `/daybloom/`.
