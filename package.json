@@ -1,0 +1,11 @@
+{
+  "name": "daybloom",
+  "private": true,
+  "scripts": {
+    "format": "prettier --write . .vscode/*.json",
+    "format:check": "prettier --check . .vscode/*.json"
+  },
+  "devDependencies": {
+    "prettier": "3.10.3"
+  }
+}
