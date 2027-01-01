@@ -35,3 +35,16 @@ GitHub Pages publishes [Daybloom](https://anandcpm.github.io/daybloom/) from
 the `docs/` folder on `main`. The empty `docs/.nojekyll` file tells Pages to
 serve the static files directly. Put new site assets in `docs/` and use
 relative paths so they load under `/daybloom/`.
+
+## Link previews
+
+After deployment, paste [the production URL](https://anandcpm.github.io/daybloom/)
+into a new iMessage and WhatsApp chat and a Slack draft with link previews enabled.
+Check the title, description where shown, and artwork. The logo and headline should
+remain visible in a square crop. Enter the same URL in
+[LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) to refresh LinkedIn’s preview.
+
+Platforms cache older previews independently. If a preview looks stale, open
+[the image](https://anandcpm.github.io/daybloom/og-image.png) directly and check
+the page source before retrying. Keep the absolute URLs in `docs/index.html`
+in sync with the PNGs in `docs/` when changing the artwork or deployment path.
